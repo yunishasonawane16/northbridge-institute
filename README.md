@@ -36,17 +36,17 @@ The goal is to demonstrate how modern web technologies can be used to build a co
 
 ## 🖥️ Project Preview
 
-> Add your actual project screenshots in the `screenshots` folder to display them here.
+### 🏠 Homepage
+![College Homepage](./screenshots/homepage.png)
 
-| Homepage | Student Portal |
-| -------- | -------------- |
-|          |                |
+### 🎓 Student Dashboard
+![Student Dashboard](./screenshots/student-dashboard.png)
 
-| Faculty Portal | Admin Dashboard |
-| -------------- | --------------- |
-|                |                 |
+### 👨‍🏫 Faculty Dashboard
+![Faculty Dashboard](./screenshots/faculty-dashboard.png)
 
----
+### 🛡️ Admin Dashboard
+![Admin Dashboard](./screenshots/admin-dashboard.png)
 
 ## 🚀 Core Modules
 
