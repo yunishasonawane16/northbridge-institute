@@ -1,0 +1,14 @@
+# Ignore everything not needed in the Docker build context
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+uploads/*
+prisma/*.db
+prisma/*.db-journal
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
