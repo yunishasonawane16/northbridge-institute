@@ -1,68 +1,216 @@
-# Northbridge Institute of Engineering & Technology — Digital Campus Ecosystem (2026)
+# 🏛️ Northbridge Institute of Engineering & Technology
 
-A production-oriented, full-stack university web platform, intelligent admissions system, student ERP, faculty portal, placement intelligence suite, interactive virtual campus explorer, AI institutional knowledge assistant, and enterprise administration CMS built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Recharts**, and **Prisma ORM**.
+### Digital Campus Ecosystem | 2026
 
-> **Demonstration Notice**: All institutional branding, student records, tuition fees, applications, faculty profiles, and placement statistics represent realistic sample data seeded for showcase purposes.
+\<p align="center">
+&#x20; A Modern, Intelligent & Full-Stack University Management Platform
+\</p>
 
----
-
-## Architecture Overview
-
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 15 (App Router), React 19, TypeScript 5 |
-| Styling & Motion | Tailwind CSS v4 (Swiss editorial tokens), Framer Motion, Lucide Icons |
-| Charts | Recharts (multi-year placement trends, branch outcomes, ERP attendance, admissions funnel) |
-| Database | Prisma ORM v6 — SQLite (`./prisma/dev.db`) for zero-config local execution; PostgreSQL-ready via `docker-compose.yml` |
-| Auth & Security | `bcryptjs` password hashing (cost 12), `jose` HS256 signed HTTP-only JWT cookies, server-side RBAC in middleware + API routes + RSC pages, `zod` input validation, sliding-window rate limiter, CSV formula-injection guard, `AuditLog` persistence |
-| File Uploads | MIME-allowlisted, size-bounded local storage outside `public/` served strictly via RBAC-protected `/api/files/[id]` |
-| AI Assistant | Server-side `/api/ai/chat` grounded strictly in live approved DB records (`GEMINI_API_KEY` or `OPENAI_API_KEY`). Honestly reports setup state when unset instead of simulating AI responses. |
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Next.js-15-black?logo=next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)" />
+&#x20; \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react](https://img.shields.io/badge/React-19-61DAFB?logo=react)" />
+&#x20; \<img src="[https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)" />
+&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss)" />
+&#x20; \<img src="[https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)" />
+\</p>
 
 ---
 
-## Demonstration Portal Accounts
+## 📌 Project Overview
 
-All accounts are seeded by `npm run db:seed`:
+**Northbridge Institute of Engineering & Technology** is a comprehensive digital campus ecosystem designed to modernize university operations through a centralized, intelligent, and responsive web platform.
 
-| Role | Email | Password | Portal Route |
-| --- | --- | --- | --- |
-| **Administrator** | `admin@northbridge-edu.example` | `Admin@2026!` | `/admin` |
-| **Faculty** | `dr.elena.vance@northbridge-edu.example` | `Faculty@2026!` | `/portal/faculty` |
-| **Student** | `aarav.sharma@student.northbridge-edu.example` | `Student@2026!` | `/portal/student` |
+The platform integrates institutional management, student services, faculty operations, admissions, placement analytics, and administrative workflows into one unified digital environment.
 
-Sample public application tracker test record:
-- Application No: `NIET-2026-1042`
-- Email: `lukas.meyer@example.edu`
+Built with modern full-stack technologies, the system focuses on usability, security, scalability, and efficient data management.
+
+> **Demonstration Notice:** This project uses fictional institutional branding and realistic sample data for demonstration purposes. Student records, faculty profiles, financial information, and placement statistics are not real institutional records.
 
 ---
 
-## Local Setup
+## ✨ Key Features
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-2. **Configure environment variables**:
-   ```bash
-   cp .env.example .env
-   ```
-   Generate a secure `AUTH_SECRET`:
-   ```bash
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```
-3. **Push database schema & seed sample data**:
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   npm run db:seed
-   ```
-4. **Run locally**:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000`.
+### 🌐 1. Institutional Website
+
+- Modern and responsive homepage.
+- About the institution and leadership.
+- Academic programs and departments.
+- Admissions and scholarship information.
+- Research and campus infrastructure.
+- News, events, achievements, and alumni.
+- Interactive virtual campus explorer.
+- Contact and institutional information.
+
+### 🎓 2. Student ERP Portal
+
+- Student profile management.
+- Attendance tracking and analytics.
+- Subject-wise attendance records.
+- Marks, grades, and academic performance.
+- Class and examination timetables.
+- Assignment and study material management.
+- Fee invoices and demonstration receipts.
+- Placement applications and support requests.
+- Document and notification management.
+
+### 👨‍🏫 3. Faculty Portal
+
+- Faculty dashboard.
+- Assigned subjects and student records.
+- Batch-wise attendance management.
+- Marks entry and automatic GPA grading.
+- Assignment publishing.
+- Department notices and announcements.
+
+### 🛡️ 4. Administration Dashboard
+
+- Centralized administrative dashboard.
+- Admission application management.
+- Student and faculty management.
+- Academic program and seat management.
+- Placement job posting management.
+- News, notices, and event management.
+- Website content management system.
+- Support ticket management.
+- System settings and audit logs.
+- Admission data export through CSV.
+
+### 🤖 5. AI Institutional Assistant
+
+- AI-powered institutional information assistant.
+- Database-grounded responses using approved records.
+- Optional Gemini and OpenAI integration.
+- Explicit configuration status when AI services are unavailable.
+
+### 📊 6. Placement & Analytics
+
+- Multi-year placement trend visualization.
+- Department-wise placement insights.
+- Admission funnel analytics.
+- Attendance and academic performance charts.
+- Interactive data visualization using Recharts.
+
+---
+
+## 🧰 Technology Stack
+
+| Category             | Technologies              |
+| -------------------- | ------------------------- |
+| Frontend Framework   | Next.js 15, React 19      |
+| Programming Language | TypeScript 5              |
+| Styling              | Tailwind CSS v4           |
+| Animations           | Framer Motion             |
+| Icons                | Lucide React              |
+| Data Visualization   | Recharts                  |
+| ORM                  | Prisma ORM v6             |
+| Database             | SQLite / PostgreSQL-ready |
+| Authentication       | JWT, JOSE, bcryptjs       |
+| Validation           | Zod                       |
+| AI Integration       | Google Gemini / OpenAI    |
+| Deployment Support   | Docker, PostgreSQL        |
+
+---
+
+## 🏗️ System Architecture
+
+The application follows a modern full-stack architecture:
+
+```text
+          USER / ADMIN / FACULTY
+                    |
+                    ▼
+          NEXT.JS APPLICATION
+                    |
+          ┌─────────┴─────────┐
+          │                   │
+          ▼                   ▼
+     FRONTEND UI         API ROUTES
+          │                   │
+          │              AUTHENTICATION
+          │                   │
+          │              RBAC SECURITY
+          │                   │
+          └─────────┬─────────┘
+                    |
+                    ▼
+               PRISMA ORM
+                    |
+                    ▼
+             DATABASE LAYER
+              SQLite / PostgreSQL
+                    |
+          ┌─────────┴──────────┐
+          ▼                    ▼
+     DATA ANALYTICS       EXTERNAL APIs
+                          AI / EMAIL /
+                          PAYMENTS
+```
+
+---
+
+## 🔐 Security Implementation
+
+Security is an important part of this platform.
+
+- Password hashing using bcryptjs.
+- Secure HTTP-only JWT authentication cookies.
+- Role-Based Access Control (RBAC).
+- Server-side authentication verification.
+- Zod-based API input validation.
+- Sliding-window rate limiting.
+- File upload MIME-type and size validation.
+- Security response headers.
+- CSV formula-injection protection.
+- Administrative activity audit logging.
+
+---
+
+## ⚙️ Installation & Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/yunishasonawane16/northbridge-institute.git
+```
+
+### Step 2: Open Project Directory
+
+```bash
+cd northbridge-institute
+```
+
+### Step 3: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Configure Environment Variables
+
+```bash
+cp .env.example .env
+```
+
+Add your required environment variables to `.env`.
+
+### Step 5: Initialize Database
+
+```bash
+npx prisma generate
+npx prisma db push
+npm run db:seed
+```
+
+### Step 6: Run Development Server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
 
 ### Production Build
+
 ```bash
 npm run build
 npm run start
@@ -70,57 +218,75 @@ npm run start
 
 ---
 
-## PostgreSQL Production Deployment
+## 🔌 Optional Integrations
 
-The Prisma schema models are compatible with PostgreSQL:
+The platform supports optional external integrations:
 
-1. Start PostgreSQL (e.g., via Docker):
-   ```bash
-   docker compose up -d
-   ```
-2. In `prisma/schema.prisma`, switch `provider = "sqlite"` to `provider = "postgresql"`.
-3. Update `DATABASE_URL` in `.env` to your PostgreSQL connection string:
-   ```env
-   DATABASE_URL="postgresql://northbridge:strong_password@localhost:5432/northbridge_db?schema=public"
-   ```
-4. Create and run migrations, then seed:
-   ```bash
-   npx prisma migrate dev --name init
-   npm run db:seed
-   ```
+| Integration   | Environment Variable              |
+| ------------- | --------------------------------- |
+| Google Gemini | `GEMINI_API_KEY`                  |
+| OpenAI        | `OPENAI_API_KEY`                  |
+| Google Maps   | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` |
+| Stripe        | `STRIPE_SECRET_KEY`               |
+| Resend Email  | `RESEND_API_KEY`                  |
+| Cloud Storage | S3 / R2 Configuration             |
+
+These integrations require valid credentials and configuration before use.
 
 ---
 
-## External Integrations (Optional)
+## 📂 Main Application Routes
 
-All optional integrations remain server-side and fail gracefully with explicit status messages when unconfigured:
-
-- **AI Assistant**: Set `GEMINI_API_KEY` (default `gemini-2.5-flash`) or `OPENAI_API_KEY` (default `gpt-4o-mini`) in `.env`.
-- **Google Maps**: Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in `.env` for `/contact`.
-- **Stripe Payments**: Set `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`. When unset, student fee payments clearly label recorded entries as simulated demonstration transactions.
-- **Email Notifications (Resend)**: Set `RESEND_API_KEY` and `EMAIL_FROM`.
-- **Cloud Storage (S3 / R2)**: Configure `STORAGE_PROVIDER`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
-
----
-
-## Major Modules & Routes
-
-- **Public Website (20+ routes)**: `/`, `/about`, `/leadership`, `/vision-mission`, `/academics`, `/departments`, `/departments/[slug]`, `/research`, `/admissions`, `/scholarships`, `/placements`, `/campus-life`, `/virtual-campus`, `/infrastructure`, `/faculty`, `/achievements`, `/news-events`, `/examination`, `/alumni`, `/careers`, `/contact`, `/assistant`, `/sitemap.xml`, `/robots.txt`
-- **Authentication**: `/login`
-- **Student ERP Portal**: `/portal/student` (profile, attendance chart, subject-wise attendance, marks & grades, class timetable, exam timetable, assignments, study materials, fee invoices & demo receipts, placement applications, support requests, documents, notifications)
-- **Faculty Portal**: `/portal/faculty` (assigned subjects, student roster, batch attendance marking, marks entry with auto GPA grading, assignment publishing, department notices)
-- **Enterprise Admin Dashboard**: `/admin` (overview analytics, admission review & round management & CSV export, student/faculty CRUD, program seat availability, placement job postings, news/notices/events CMS, support tickets & contact inquiries, live website CMS blocks & system settings, immutable audit logs)
+| Module          | Route             |
+| --------------- | ----------------- |
+| Public Website  | `/`               |
+| Admissions      | `/admissions`     |
+| Academics       | `/academics`      |
+| Departments     | `/departments`    |
+| Placements      | `/placements`     |
+| Virtual Campus  | `/virtual-campus` |
+| AI Assistant    | `/assistant`      |
+| Login           | `/login`          |
+| Student Portal  | `/portal/student` |
+| Faculty Portal  | `/portal/faculty` |
+| Admin Dashboard | `/admin`          |
 
 ---
 
-## Security Controls
+## 🚀 Future Enhancements
 
-- Password hashing with `bcryptjs` (salt rounds: 12)
-- Signed HS256 HTTP-only JWT cookies (`SameSite=Lax`, `Secure` in production)
-- Server-side `middleware.ts` + per-route `requireApiAuth()` RBAC checks
-- Zod schema validation on every API payload
-- In-memory sliding-window rate limiting on login, admissions submission, tracking, contact, and AI chat endpoints
-- MIME-type and file-size validation on uploads saved outside `public/`
-- Security response headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
-- CSV formula-injection guarding in admissions exports
-- Administrative and security action logging in `AuditLog`
+- Mobile application integration.
+- Advanced AI-based student assistance.
+- Real-time notifications.
+- Enhanced academic analytics.
+- Production cloud database deployment.
+- Advanced reporting and data visualization.
+- Improved accessibility and multilingual support.
+
+---
+
+## 👩‍💻 Developer
+
+**Yunisha Sonawane**
+
+Computer Engineering Student
+
+Sandip Institute of Technology and Research Centre, Nashik
+
+Interested in Full-Stack Development, Artificial Intelligence, and modern web technologies.
+
+GitHub: [@yunishasonawane16](https://github.com/yunishasonawane16)
+
+---
+
+## 🎯 Project Objective
+
+The objective of this project is to explore and demonstrate how modern web technologies can be used to develop a centralized university management ecosystem.
+
+This project demonstrates practical implementation of frontend development, backend architecture, database integration, authentication, role-based access control, and interactive data visualization.
+
+---
+
+\<p align="center">   ⭐ If you find this project interesting, consider giving it a star! \</p>
+
+\<p align="center">   \*\*Built with dedication and modern web technologies.\*\* \</p>
